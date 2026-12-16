@@ -5,7 +5,8 @@
 | T-002 | DONE | 5295c50 | Python project, Makefile, quality tooling |
 | T-003 | DONE | 5295c50 | Design documents |
 | T-004 | DONE | 5295c50 | Core infrastructure in Compose |
-| T-005 | PENDING | | Phase 0 gate |
+| T-005 | DONE | 097fe31 | Phase 0 gate verification passed |
+| --- | --- | --- | --- |
 | T-010 | PENDING | | Config module |
 | T-011 | PENDING | | Structured logging and correlation context |
 | T-012 | PENDING | | Error envelope |
@@ -26,4 +27,4 @@
 | T-027 | PENDING | | Frontend: prescriptions view |
 | T-028 | PENDING | | Containerise the core stack |
 | T-029 | PENDING | | Phase 1 gate |
-| ... | ... | ... | Phase 2-6 tasks deferred until previous phases complete |
+| ... | ... | ... | Phase 2-6 tasks deferred until previous phases complete || AWAITING MERGE: phase-0 | | | https://github.com/ShubhamShirkekar/mission-critical/pull/1 |
