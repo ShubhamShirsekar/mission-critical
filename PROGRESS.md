@@ -1,10 +1,10 @@
 # PROGRESS
 | Task | Status | Commit | Note |
 |------|--------|--------|------|
-| T-001 | IN_PROGRESS | | Repository skeleton |
-| T-002 | PENDING | | Python project, Makefile, quality tooling |
-| T-003 | PENDING | | Design documents |
-| T-004 | PENDING | | Core infrastructure in Compose |
+| T-001 | DONE | 5295c50 | Repository skeleton |
+| T-002 | DONE | 5295c50 | Python project, Makefile, quality tooling |
+| T-003 | DONE | 5295c50 | Design documents |
+| T-004 | DONE | 5295c50 | Core infrastructure in Compose |
 | T-005 | PENDING | | Phase 0 gate |
 | T-010 | PENDING | | Config module |
 | T-011 | PENDING | | Structured logging and correlation context |
