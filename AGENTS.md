@@ -16,7 +16,7 @@ Do not load all of `plan.md` or `tasks.md` into context. Read only what the curr
 
 ## 2. Session start checklist
 1. Read this file and `PROGRESS.md`.
-2. Run `git branch --show-current`, `git status --short` and `git log --oneline -5`. You must NEVER work on `main`: if it prints `main`, follow §3a to get onto the phase branch. If there are uncommitted changes from an interrupted task, run `git diff --stat`, then **finish that task first**.
+2. Run `git status --short` and `git log --oneline -5`. If there are uncommitted changes from an interrupted task, run `git diff --stat`, then **finish that task first**.
 3. Choose the task: the lowest ID that is not DONE and whose `Needs:` tasks are all DONE.
 4. If the ID starts with `H-`, it is a HUMAN task. Stop. Tell the human exactly what they must do. Do not attempt it.
 5. Read that task block and the plan sections it names. Say in one sentence what you are about to do.
@@ -27,22 +27,10 @@ Do not load all of `plan.md` or `tasks.md` into context. Read only what the curr
 3. Run the task's `Verify:` command. It must pass **with real output**. Paste the last ~15 lines of output into `PROGRESS.md`.
 4. Run `make lint` and `make typecheck` once they exist. They must pass.
 5. `git add -A && git commit -m "T-0xx: short summary"`.
-6. Push the current branch (never `main`): `timeout 60 git push -u origin HEAD`. If the push fails (network, auth), do NOT retry more than once and do NOT stop: add `PUSH PENDING` to the task's row in `PROGRESS.md`, tell the human, and continue. The next successful push sends everything.
+6. Push: `timeout 60 git push origin main`. If the push fails (network, auth), do NOT retry more than once and do NOT stop: add `PUSH PENDING` to the task's row in `PROGRESS.md`, tell the human, and continue. The next successful push sends everything.
 7. Append one line to `PROGRESS.md` (and commit it with the next task). Then start the next task.
 
 If a task says **Negative check**: temporarily disable the safeguard (comment out the unique index, the idempotency lookup, the breaker, etc.), run the named test, confirm it **FAILS**, restore the safeguard, confirm it passes. Record both outcomes in `PROGRESS.md`. Never commit the disabled state.
-
-## 3a. Branches and pull requests (never commit to `main`)
-1. `main` is protected. You never commit to it, push to it, merge into it, or tag it. The human merges and tags.
-2. One branch per phase. Its name is on the `Branch:` line under the phase heading in `tasks.md`.
-3. Starting a phase: `git checkout main && git pull --ff-only origin main`, then `git checkout -b <branch>` (if the branch already exists, `git checkout <branch>`).
-4. Commit after every task on the branch and push it (§3 step 6).
-5. At the phase gate task, after its `Verify:` passes: push, write the pull request body to `/tmp/pr-body.md` (template below), then run `gh pr create --base main --head <branch> --title "Phase N: <name>" --body-file /tmp/pr-body.md`. If `gh` fails, print the body and ask the human to open the pull request.
-6. Then add `AWAITING MERGE: phase-N <PR url>` to `PROGRESS.md`, commit and push it, tell the human, and **STOP**. Do not start the next phase.
-7. When the human says it is merged: `git checkout main && git pull --ff-only origin main`, then start the next phase at step 3.
-8. If the human asks for changes, make them on the same branch, push, and say what changed. Do not open a second pull request for the same phase.
-
-Pull request body template: `## Summary` (2–3 sentences: what this phase delivers) · `## Tasks` (task IDs with commit hashes) · `## Verification` (last ~15 lines of the gate's verify output, real output only) · `## Not verified / known gaps` (be honest, e.g. "CI not yet run on GitHub") · `## Acceptance checklist` (copy it from the gate task, ticked only if proven).
 
 ## 4. Hard rules (never break)
 **Honesty**
@@ -76,7 +64,7 @@ Pull request body template: `## Summary` (2–3 sentences: what this phase deliv
 - Prefix anything that might hang with `timeout 120`. Use `docker compose up -d --wait`.
 - Limit output: `| tail -n 40`, `docker compose logs --tail 50 <service>`, `pytest -q -x`.
 - Prefer Write for new files, Edit for changes. Read a file before editing it.
-- Never run `docker system prune`, `rm -rf` outside `./.data`, `./evidence/tmp` or `/tmp`, or `git push --force` (or `-f`), `git reset --hard`, `git clean -fd`. Only push the current phase branch. Never push to `main`, never merge a pull request, never create or push tags. Never change the remote URL, never create other remotes, never print or store tokens.
+- Never run `docker system prune`, `rm -rf` outside `./.data`, `./evidence/tmp` or `/tmp`, or `git push --force` (or `-f`), `git reset --hard`, `git clean -fd`. Only push to `origin main` and tags. Never change the remote URL, never create other remotes, never print or store tokens.
 - Before the first push, confirm `.gitignore` excludes `.env`, `.venv`, `node_modules`, `backups/`, `.data`. Run `git ls-files | grep -E '(^|/)\.env$'` and expect no output.
 - Destructive project scripts (`make reset`, restore drills) require `YES=1` and must say what they delete.
 
