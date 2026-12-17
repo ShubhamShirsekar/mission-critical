@@ -13,6 +13,7 @@
 | T-013 | DONE | | Database layer (files created, integration requires Docker) |
 | T-014 | DONE | | Migration 001: core tables (files created, migrate/check requires Docker) |
 | T-015 | PENDING | | Migration 002: prescription tables |
+| T-015 | PENDING | | Migration 002: prescription tables |
 | T-016 | DONE | | Deterministic seed (manifest + checksum generated) |
 | T-017 | DONE | | Auth and roles (8/12 unit tests pass; expected failures due to token expiry/role check setup) |
 | T-018 | DONE | | API skeleton, middleware, health (integration tests require Docker) |
@@ -23,6 +24,10 @@
 | T-023 | DONE | | Prescriptions: submit and state machine (unit test created; integration tests require Docker) |
 | T-024 | DONE | | Frontend scaffold (Vite React TS project structure created; npm/test commands noted; full build requires Node.js setup) |
 | T-025 | PENDING | | Frontend: appointments view (Vite React TS setup required; mocked fetch tests) |
+| T-026 | PENDING | | Frontend: patient record view |
+| T-027 | PENDING | | Frontend: prescriptions view |
+| T-028 | PENDING | | Containerise the core stack |
+| T-029 | PENDING | | Phase 1 gate |
 | T-026 | PENDING | | Frontend: patient record view |
 | T-027 | PENDING | | Frontend: prescriptions view |
 | T-028 | PENDING | | Containerise the core stack |
