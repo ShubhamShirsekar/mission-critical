@@ -1,0 +1,9 @@
+{
+  "patient_count": 200,
+  "clinician_count": 10,
+  "medication_count": 13,
+  "record_count": 200,
+  "job_count": 500,
+  "fulfillment_count": 300,
+  "checksum": "2ff3dd07783015306a6ea83985e05d979cfb43ac57bb35b5157985f11d8fa695"
+}
